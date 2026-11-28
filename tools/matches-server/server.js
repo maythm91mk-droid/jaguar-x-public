@@ -4,7 +4,8 @@
 // - Requests to API-Football are planned so the daily limit is never passed (free plan = 100 a day).
 // - Everything is kept on disk (data/), so a restart costs no requests.
 // - Team / league names are turned into Arabic here (names.json, leagues.json).
-// - Only our app can ask: every request carries a time + HMAC signature made with APP_SECRET.
+// - Only our app can ask: a device's own token from the devices list (new copies), or the old time + HMAC signature
+//   made with APP_SECRET (old copies, until LEGACY_SIGN=0).
 //
 // No npm packages: plain Node.js 20+ (built-in fetch, http, crypto, fs).
 // Run:  node server.js            (the service)
@@ -29,6 +30,9 @@ function loadEnv() {
 loadEnv();
 const API_KEY = process.env.API_KEY || '';
 const APP_SECRET = process.env.APP_SECRET || '';
+// The shared signature old copies make with APP_SECRET (it sat inside every APK, so it proves little). Taken until every
+// subscriber has the copy that sends its device token instead; then set LEGACY_SIGN=0 in .env (security check 29 Nov 2026).
+const LEGACY_SIGN = process.env.LEGACY_SIGN !== '0';
 const STATUS_KEY = process.env.STATUS_KEY || '';
 const PORT = +(process.env.PORT || 8080);
 const DAILY_LIMIT = +(process.env.DAILY_LIMIT || 100);          // the plan's requests per day
@@ -490,7 +494,7 @@ async function syncConfig() {
 
 // ---------- devices of a subscription (main device, joining by a code, one viewer at a time) ----------
 let devices = null;
-try { devices = require('./devices')({ secret: APP_SECRET, statusKey: STATUS_KEY, readJson, writeJson, log }); }
+try { devices = require('./devices')({ statusKey: STATUS_KEY, readJson, writeJson, log }); }
 catch (e) { log('devices: not loaded:', e.message); }
 // «فحص الانترنت» in the app (speed.js): download / upload / latency, LibreSpeed protocol.
 let speed = null;
@@ -499,7 +503,7 @@ for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { try { devices &
 
 // ---------- the app's door ----------
 function signed(req, url) {
-  if (!APP_SECRET) return false;
+  if (!APP_SECRET || !LEGACY_SIGN) return false;
   const t = req.headers['x-jx-time'] || '';
   const sig = req.headers['x-jx-sig'] || '';
   if (!/^\d{10,13}$/.test(t) || Math.abs(Date.now() - +t) > 5 * 60000) return false;
@@ -604,7 +608,9 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
       return res.end(fs.readFileSync(file));
     }
-    if (!signed(req, url)) return send(res, 403, { error: 'app only' });
+    // New copies: the device's own token from the devices list (x-jx-sub / x-jx-did / x-jx-tok). Old copies: the signature.
+    const byToken = !!devices && devices.known(req.headers['x-jx-sub'], req.headers['x-jx-did'], req.headers['x-jx-tok']);
+    if (!byToken && !signed(req, url)) return send(res, 403, { error: 'app only' });
 
     if (url.pathname === '/v1/day') {
       const d = url.searchParams.get('d') || baghdadDate(0);
@@ -734,7 +740,8 @@ async function coverage() {
 if (process.argv.includes('--coverage')) {
   coverage().then(() => process.exit(0), e => { console.log(e.message); process.exit(1); });
 } else {
-  if (!API_KEY || !APP_SECRET || !STATUS_KEY) log('WARNING: API_KEY / APP_SECRET / STATUS_KEY missing in .env');
+  if (!API_KEY || !STATUS_KEY) log('WARNING: API_KEY / STATUS_KEY missing in .env');
+  if (LEGACY_SIGN && !APP_SECRET) log('WARNING: APP_SECRET missing in .env (old copies of the app can\'t read matches)');
   server.listen(PORT, '127.0.0.1', () => log('listening on', PORT, '| limit', DAILY_LIMIT, '| live every', LIVE_EVERY_MIN, 'min'));
   loop();
   setInterval(loop, 60000);

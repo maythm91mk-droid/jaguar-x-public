@@ -6,12 +6,16 @@
 //   this server only carries the locked text and forgets it once it is taken.
 // - What a device is watching is never sent here and never kept: only "playing now: yes / no", in memory.
 // - Kept on disk (data/devices.json): the devices, their names, the main one. Codes and "playing" live in memory.
-// - Every request is a POST with JSON, signed like the rest of the app's requests (time + HMAC with APP_SECRET, over
-//   time + path + body).
+// - Every request is a POST with JSON. What a request may do rests on the device's own token (`tok`, given by this server
+//   when the device gets its place), never on the app's shared signature: that secret sat inside every APK, so anyone could
+//   copy it (security check 29 Nov 2026). Old copies still send that signature; it is simply not looked at here.
+// - Joining (29 Nov 2026): the main device must type (or photograph) the code shown on the new device. Knowing a
+//   username is no longer enough to put «جهاز جديد يريد يدخل» with a ready «موافق» on someone's main device: the
+//   waiting request reaches only new copies (v >= 2), without its code, and they ask for the code before anything.
 'use strict';
 const crypto = require('crypto');
 
-module.exports = function make({ secret, statusKey, readJson, writeJson, log }) {
+module.exports = function make({ statusKey, readJson, writeJson, log }) {
   const MAX = 5;                       // devices per subscription, the main one included
   const LINK_MS = 2 * 60000;           // a joining code lives two minutes
   const SEEN_MS = 12000;               // the waiting device asks every 3 s; quiet longer = it left the barcode page
@@ -36,6 +40,8 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
   const holds = new Map();    // sub|did -> time until which it can't start playing
   const tries = new Map();    // did -> { at, n } wrong codes typed
   const hits = new Map();     // address -> { at, n }
+  const slow = new Map();     // what|key -> { at, n } counted over a longer window (see often())
+  const asks = new Map();     // sub -> { at, n, last } join requests that reached the main device (see link/start)
 
   const now = () => Date.now();
   const rnd = n => crypto.randomBytes(n).toString('hex');
@@ -53,6 +59,16 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
     h.n++; hits.set(k, h);
     if (hits.size > 100000) hits.clear();
     return h.n > per;
+  }
+
+  // More than [max] in [ms] for [key] (an address, a subscription…). Counts every call.
+  function often(what, key, max, ms) {
+    const t = now(), k = what + '|' + key;
+    const h = slow.get(k) || { at: t, n: 0 };
+    if (t - h.at > ms) { h.at = t; h.n = 0; }
+    h.n++; slow.set(k, h);
+    if (slow.size > 100000) slow.clear();
+    return h.n > max;
   }
 
   // Temporary devices whose day has passed leave by themselves.
@@ -119,13 +135,15 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
     for (const [k, v] of holds) if (v < t) holds.delete(k);
     for (const [k, p] of playing) if (t - p.at > PLAY_MS * 2) playing.delete(k);
     for (const [k, v] of tries) if (t - v.at > 600000) tries.delete(k);
+    for (const [k, v] of slow) if (t - v.at > 3600000) slow.delete(k);
+    for (const [k, v] of asks) if (t - v.at > 3600000) asks.delete(k);
     if (out.size > 20000) out.clear();
   }
   setInterval(sweep, 30000).unref();
 
   const acts = {
     // A device that logged in with the username and password introduces itself.
-    hello(b) {
+    hello(b, ip) {
       if (!isSub(b.sub) || !isDid(b.did)) return { error: 'bad' };
       let s = subs[b.sub];
       if (s) purge(b.sub, s);
@@ -134,6 +152,8 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
         return state(b.sub, s, b.did);
       }
       if (!s) {
+        // A home makes a handful of subscriptions at most; a script making thousands (to try codes) is stopped here.
+        if (often('new', ip, 10, 3600000)) return { error: 'slow' };
         s = subs[b.sub] = { at: now(), main: null, label: clean(b.label, 80), devices: {} };
         add(s, b.did, b);
         // A new subscriber's first device is the main one. Someone who was already using the app chooses it himself.
@@ -157,8 +177,10 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
     sync(b) {
       const w = who(b);
       if (!w) return outside(b);
+      // Who is waiting to join, for the main device. Never the code: the subscriber must read it off the new device's
+      // screen (that is what proves the device is his). Old copies (no v) get nothing: their box had a ready «موافق».
       const pending = [];
-      if (w.main) for (const [code, l] of links) if (l.sub === w.sub && l.state === 'wait' && l.exp > now() && now() - (l.seen || 0) < SEEN_MS) pending.push({ code, model: l.model, type: l.type });
+      if (w.main && +b.v >= 2) for (const [, l] of links) if (l.sub === w.sub && l.state === 'wait' && l.exp > now() && now() - (l.seen || 0) < SEEN_MS) pending.push({ ref: l.ref, model: l.model, type: l.type });
       return { ...state(w.sub, w.s, w.did), devices: list(w.sub, w.s, w.did), pending };
     },
 
@@ -220,15 +242,28 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
     // A device with no place in the subscription asks for a code to show (with its barcode).
     'link/start'(b, ip) {
       if (!isDid(b.did)) return { error: 'bad' };
-      if (busy(ip, 20)) return { error: 'slow' };
+      if (busy(ip, 20) || often('start', ip, 90, 3600000)) return { error: 'slow' };
       const pub = String(b.pub || '');
       if (pub.length < 40 || pub.length > 400) return { error: 'bad' };
-      for (const [c, l] of links) if (l.did === b.did) links.delete(c);
+      let was = null;
+      for (const [c, l] of links) if (l.did === b.did) { was = l; links.delete(c); }
       const code = newCode();
       if (!code) return { error: 'slow' };
       const lt = rnd(16);
-      links.set(code, { lt, did: b.did, model: clean(b.model, 60), type: TYPES.includes(b.type) ? b.type : 'phone', pub,
-        sub: isSub(b.sub) && subs[b.sub] ? b.sub : null, exp: now() + LINK_MS, seen: now(), state: 'wait' });
+      // Tell the subscription's main device that someone waits (it still has to type the code). Limited, so nobody can
+      // fill a stranger's screen with requests: one new device every 30 s per subscription, 6 an hour, 10 an hour per
+      // address. A device renewing its own code (every 2 minutes) keeps its place without counting again.
+      // Over the limit the code is made all the same: it just isn't announced (the main can still type it by hand).
+      let sub = isSub(b.sub) && subs[b.sub] ? b.sub : null;
+      if (sub && !(was && was.sub === sub)) {
+        const t = now(), a = asks.get(sub) || { at: t, n: 0, last: 0 };
+        if (t - a.at > 3600000) { a.at = t; a.n = 0; }
+        if (t - a.last < 30000 || a.n >= 6 || often('ask', ip, 10, 3600000)) { log('dev: join request not announced', ip); sub = null; }
+        else { a.n++; a.last = t; asks.set(sub, a); }
+        if (asks.size > 50000) asks.clear();
+      }
+      links.set(code, { lt, ref: rnd(8), did: b.did, model: clean(b.model, 60), type: TYPES.includes(b.type) ? b.type : 'phone', pub,
+        sub, exp: now() + LINK_MS, seen: now(), state: 'wait' });
       return { code, lt, ms: LINK_MS };
     },
 
@@ -244,15 +279,18 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
     },
 
     // The main device read a barcode or typed a code: which device is it?
-    'link/peek'(b) {
+    'link/peek'(b, ip) {
       const w = who(b);
       if (!w) return outside(b);
       if (!w.main) return { ok: false, why: 'main' };
       const t = tries.get(w.did) || { at: now(), n: 0 };
       if (now() - t.at > 600000) { t.at = now(); t.n = 0; }
       if (t.n >= 8) return { ok: false, why: 'slow' };
+      // Wrong codes are also counted per address, so many made-up subscriptions don't give endless tries.
+      const ipKey = 'peek|' + ip, pt = slow.get(ipKey);
+      if (pt && now() - pt.at < 600000 && pt.n >= 20) return { ok: false, why: 'slow' };
       const l = links.get(String(b.code || ''));
-      if (!l || l.state !== 'wait' || l.exp < now()) { t.n++; tries.set(w.did, t); return { ok: false, why: 'code' }; }
+      if (!l || l.state !== 'wait' || l.exp < now()) { t.n++; tries.set(w.did, t); often('peek', ip, 20, 600000); return { ok: false, why: 'code' }; }
       if (count(w.s) >= MAX && !w.s.devices[l.did]) return { ok: false, why: 'full', max: MAX };
       return { ok: true, model: l.model, type: l.type, pub: l.pub, known: w.s.devices[l.did]?.name || '' };
     },
@@ -280,7 +318,9 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
       const w = who(b);
       if (!w) return outside(b);
       if (!w.main) return { ok: false, why: 'main' };
-      const l = links.get(String(b.code || ''));
+      // New copies refuse a waiting request by its ref (they never see its code); old ones by the code.
+      let l = b.code ? links.get(String(b.code)) : null;
+      if (!l && typeof b.ref === 'string' && b.ref) for (const [, x] of links) if (x.ref === b.ref && x.sub === w.sub) { l = x; break; }
       if (l && l.state === 'wait') { l.state = 'refused'; l.exp = now(); }
       return { ok: true };
     },
@@ -333,15 +373,6 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
       }
       playing.set(w.sub, { did: w.did, at: t });
       return { ok: true };
-  }
-
-  function signed(req, pathname, body) {
-    if (!secret) return false;
-    const t = req.headers['x-jx-time'] || '';
-    const sig = req.headers['x-jx-sig'] || '';
-    if (!/^\d{10,13}$/.test(t) || Math.abs(now() - +t) > 5 * 60000) return false;
-    const want = crypto.createHmac('sha256', secret).update(t + pathname + body).digest('hex');
-    return eq(sig, want);
   }
 
   function readBody(req) {
@@ -399,12 +430,20 @@ module.exports = function make({ secret, statusKey, readJson, writeJson, log }) 
     if (busy(ip, 900)) return [429, { error: 'slow' }];
     let body;
     try { body = await readBody(req); } catch { return [413, { error: 'big' }]; }
-    if (!signed(req, url.pathname, body)) return [403, { error: 'sign' }];
+    // The app's signature is not looked at any more (its secret was inside every APK): every action checks the device's
+    // own token instead, and the open ones (hello, link/start, link/poll) have their own limits. Old copies still send it.
     let b;
     try { b = JSON.parse(body || '{}'); } catch { return [400, { error: 'json' }]; }
     if (!b || typeof b !== 'object' || Array.isArray(b)) return [400, { error: 'json' }];
     return [200, acts[name](b, ip)];
   }
 
-  return { handle, flush: () => { if (dirty) { dirty = false; writeJson(FILE, subs); } } };
+  /** For the match server: is this a device we gave a place (its sub + did + token)? No side effects. */
+  function known(sub, did, tok) {
+    if (!isSub(sub) || !isDid(did)) return false;
+    const d = subs[sub]?.devices[did];
+    return !!d && (!d.until || d.until > now()) && eq(d.tok, tok || '');
+  }
+
+  return { handle, known, flush: () => { if (dirty) { dirty = false; writeJson(FILE, subs); } } };
 };
