@@ -1,5 +1,11 @@
-https://qurango.net/radio/abdullah_aljohany
-https://qurango.net/radio/ali_alhuthaifi
-https://backup.qurango.net/radio/abdullah_aljohany
-https://backup.qurango.net/radio/ali_alhuthaifi
-https://qurango.net/radio/mishary_alafasi
+https://qurango.net/radio/bader
+https://qurango.net/radio/bandar_balilah
+https://qurango.net/radio/shaik_abu_bakr_al_shatri
+https://backup.qurango.net/radio/bader
+https://qurango.net/radio/ahmad_alnufais
+https://cdn.mp3quran.net/audio/ahmad-nufais/r1/001.mp3
+https://cdn.mp3quran.net/audio/ahmad-nufais/r1/114.mp3
+https://cdn.mp3quran.net/audio/ahmad-nufais/r1/050.mp3
+https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/011.mp3
+https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/002-001.mp3
+https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/114.mp3

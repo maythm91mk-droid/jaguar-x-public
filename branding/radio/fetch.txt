@@ -1,7 +1,9 @@
-c_hud1 https://i.scdn.co/image/ab67616d0000b273d9d0568edb45b2196f134a3c
-c_hud2 https://i.ytimg.com/vi/1fpX8YzuYWQ/maxresdefault.jpg
-c_hud3 https://media.way2quran.com/imgs/ali-al-hudhaify.jpg
-c_hud4 https://i.ytimg.com/vi/GeOzf4QyVaQ/maxresdefault.jpg
-c_juh1 https://media.way2quran.com/imgs/abdullah-al-juhani.jpg
-c_juh2 https://i.scdn.co/image/ab67616d0000b273785a59d50170a49b13acbab4
-c_juh3 https://i1.sndcdn.com/artworks-Pd18Zl9yYluzMmoU-k001jg-t500x500.jpg
+c_turki1 https://media.way2quran.com/imgs/badr-al-turki.jpg
+c_turki2 https://media.way2quran.com/imgs/badr-al-turki.jpeg
+c_nufais1 https://media.way2quran.com/imgs/ahmed-al-nafis.jpg
+c_nufais2 https://media.way2quran.com/imgs/ahmed-al-nafis.jpeg
+c_musaad1 https://media.way2quran.com/imgs/abdul-rahman-musaad.jpeg
+c_balila1 https://media.way2quran.com/imgs/bandar-balila.jpg
+c_balila2 https://media.way2quran.com/imgs/bandar-balila.jpeg
+c_shatri1 https://media.way2quran.com/imgs/abu-bakr-al-shatri.jpg
+c_shatri2 https://media.way2quran.com/imgs/abu-bakr-al-shatri.jpeg
