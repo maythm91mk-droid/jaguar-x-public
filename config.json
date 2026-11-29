@@ -1,5 +1,5 @@
 {
-  "serial": 54,
+  "serial": 55,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -430,6 +430,24 @@
       "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_juhani.png?v=1"
     },
     {
+      "n": "بدر التركي",
+      "g": "قرآن",
+      "u": "https://qurango.net/radio/bader",
+      "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_turki.png?v=1"
+    },
+    {
+      "n": "بندر بليلة",
+      "g": "قرآن",
+      "u": "https://qurango.net/radio/bandar_balilah",
+      "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_balila.png?v=1"
+    },
+    {
+      "n": "أبو بكر الشاطري",
+      "g": "قرآن",
+      "u": "https://qurango.net/radio/shaik_abu_bakr_al_shatri",
+      "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_shatri.png?v=1"
+    },
+    {
       "n": "سعد الغامدي",
       "g": "قرآن",
       "u": "list:https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/radio/saad-ghamdi.json",
@@ -486,6 +504,20 @@
       "u": "list:https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/radio/amer-kadhimi.json",
       "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_kadhimi.png?v=1",
       "f": "العراق · تلاوات متواصلة"
+    },
+    {
+      "n": "أحمد النفيس",
+      "g": "قرآن",
+      "u": "list:https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/radio/ahmad-nufais.json",
+      "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_nufais.png?v=1",
+      "f": "تلاوات متواصلة"
+    },
+    {
+      "n": "عبدالرحمن مسعد",
+      "g": "قرآن",
+      "u": "list:https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/radio/abdulrahman-musaad.json",
+      "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_musaad.png?v=1",
+      "f": "تلاوات متواصلة"
     },
     {
       "n": "إسلام صبحي",
