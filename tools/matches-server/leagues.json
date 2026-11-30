@@ -1,205 +1,245 @@
 {
- "_note": "API-Football league ids, in page order (most important first). ar = Arabic name shown in the app.",
+ "_note": "API-Football league ids, in page order (most important first). ar = Arabic name shown in the app. espn = ESPN scoreboard slug; ys = pattern of the Arabic title on yallashoot (leagues ESPN lacks).",
  "leagues": [
   {
    "id": 2,
    "ar": "دوري أبطال أوروبا",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f5/UEFA_Champions_League.svg/500px-UEFA_Champions_League.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f5/UEFA_Champions_League.svg/500px-UEFA_Champions_League.svg.png",
+   "espn": "uefa.champions"
   },
   {
    "id": 39,
    "ar": "الدوري الإنجليزي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/500px-Premier_League_Logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/500px-Premier_League_Logo.svg.png",
+   "espn": "eng.1"
   },
   {
    "id": 140,
    "ar": "الدوري الإسباني",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/LaLiga_2023_Vertical_Logo.svg/500px-LaLiga_2023_Vertical_Logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/LaLiga_2023_Vertical_Logo.svg/500px-LaLiga_2023_Vertical_Logo.svg.png",
+   "espn": "esp.1"
   },
   {
    "id": 135,
    "ar": "الدوري الإيطالي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Serie_A.svg/500px-Serie_A.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Serie_A.svg/500px-Serie_A.svg.png",
+   "espn": "ita.1"
   },
   {
    "id": 78,
    "ar": "الدوري الألماني",
-   "logo": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/leagues/bundesliga-round.png"
+   "logo": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/leagues/bundesliga-round.png",
+   "espn": "ger.1"
   },
   {
    "id": 61,
    "ar": "الدوري الفرنسي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Ligue_1_2024_Logo.png/500px-Ligue_1_2024_Logo.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Ligue_1_2024_Logo.png/500px-Ligue_1_2024_Logo.png",
+   "espn": "fra.1"
   },
   {
    "id": 307,
    "ar": "دوري روشن السعودي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/7/75/Roshn_Saudi_League_Logo.svg/500px-Roshn_Saudi_League_Logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/7/75/Roshn_Saudi_League_Logo.svg/500px-Roshn_Saudi_League_Logo.svg.png",
+   "espn": "ksa.1"
   },
   {
    "id": 3,
    "ar": "الدوري الأوروبي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/UEFA_Europa_League_logo_%282024_version%29.svg/500px-UEFA_Europa_League_logo_%282024_version%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/UEFA_Europa_League_logo_%282024_version%29.svg/500px-UEFA_Europa_League_logo_%282024_version%29.svg.png",
+   "espn": "uefa.europa"
   },
   {
    "id": 848,
    "ar": "دوري المؤتمر الأوروبي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/UEFA_Conference_League_full_logo_%282024_version%29.svg/500px-UEFA_Conference_League_full_logo_%282024_version%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/UEFA_Conference_League_full_logo_%282024_version%29.svg/500px-UEFA_Conference_League_full_logo_%282024_version%29.svg.png",
+   "espn": "uefa.europa.conf"
   },
   {
    "id": 17,
    "ar": "دوري أبطال آسيا للنخبة",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d7/AFC_Champions_League_Elite_logo.svg/500px-AFC_Champions_League_Elite_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d7/AFC_Champions_League_Elite_logo.svg/500px-AFC_Champions_League_Elite_logo.svg.png",
+   "espn": "afc.champions"
   },
   {
    "id": 143,
    "ar": "كأس ملك إسبانيا",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Copa_del_Rey_logo_%282021%29.svg/500px-Copa_del_Rey_logo_%282021%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Copa_del_Rey_logo_%282021%29.svg/500px-Copa_del_Rey_logo_%282021%29.svg.png",
+   "espn": "esp.copa_del_rey"
   },
   {
    "id": 556,
    "ar": "كأس السوبر الإسباني",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/Supercopa-de-Espa%C3%B1a-RFEF.svg/500px-Supercopa-de-Espa%C3%B1a-RFEF.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/Supercopa-de-Espa%C3%B1a-RFEF.svg/500px-Supercopa-de-Espa%C3%B1a-RFEF.svg.png",
+   "espn": "esp.super_cup"
   },
   {
    "id": 542,
    "ar": "دوري نجوم العراق",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Iraq_Stars_League_logo.svg/500px-Iraq_Stars_League_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Iraq_Stars_League_logo.svg/500px-Iraq_Stars_League_logo.svg.png",
+   "ys": "العراق"
   },
   {
    "id": 18,
    "ar": "دوري أبطال آسيا 2",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/81/AFC_Champions_League_Two.svg/500px-AFC_Champions_League_Two.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/81/AFC_Champions_League_Two.svg/500px-AFC_Champions_League_Two.svg.png",
+   "espn": "afc.cup"
   },
   {
    "id": 7,
    "ar": "كأس آسيا",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4d/AFC_Asian_Cup.png/500px-AFC_Asian_Cup.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4d/AFC_Asian_Cup.png/500px-AFC_Asian_Cup.png",
+   "espn": "afc.asian.cup"
   },
   {
    "id": 5,
    "ar": "دوري الأمم الأوروبية",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/500px-UEFA_Nations_League.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/80/UEFA_Nations_League.svg/500px-UEFA_Nations_League.svg.png",
+   "espn": "uefa.nations"
   },
   {
    "id": 6,
    "ar": "كأس أمم أفريقيا",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cf/Africa_Cup_of_Nation_official_logo.png/500px-Africa_Cup_of_Nation_official_logo.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cf/Africa_Cup_of_Nation_official_logo.png/500px-Africa_Cup_of_Nation_official_logo.png",
+   "espn": "caf.nations"
   },
   {
    "id": 36,
    "ar": "تصفيات كأس أمم أفريقيا",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cf/Africa_Cup_of_Nation_official_logo.png/500px-Africa_Cup_of_Nation_official_logo.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cf/Africa_Cup_of_Nation_official_logo.png/500px-Africa_Cup_of_Nation_official_logo.png",
+   "espn": "caf.nations_qual"
   },
   {
    "id": 15,
    "ar": "كأس العالم للأندية",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/FIFA_Club_World_Cup_logo.svg/500px-FIFA_Club_World_Cup_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/FIFA_Club_World_Cup_logo.svg/500px-FIFA_Club_World_Cup_logo.svg.png",
+   "espn": "fifa.cwc"
   },
   {
    "id": 45,
    "ar": "كأس الاتحاد الإنجليزي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/FA_Cup_logo_%282020%29.svg/500px-FA_Cup_logo_%282020%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/FA_Cup_logo_%282020%29.svg/500px-FA_Cup_logo_%282020%29.svg.png",
+   "espn": "eng.fa"
   },
   {
    "id": 48,
    "ar": "كأس الرابطة الإنجليزية",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cb/English_Football_League_Logo.svg/500px-English_Football_League_Logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cb/English_Football_League_Logo.svg/500px-English_Football_League_Logo.svg.png",
+   "espn": "eng.league_cup"
   },
   {
    "id": 137,
    "ar": "كأس إيطاليا",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Coppa_Italia_logo.svg/500px-Coppa_Italia_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Coppa_Italia_logo.svg/500px-Coppa_Italia_logo.svg.png",
+   "espn": "ita.coppa_italia"
   },
   {
    "id": 81,
    "ar": "كأس ألمانيا",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/7/76/DFB-Pokal_Logo_2026.svg/500px-DFB-Pokal_Logo_2026.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/7/76/DFB-Pokal_Logo_2026.svg/500px-DFB-Pokal_Logo_2026.svg.png",
+   "espn": "ger.dfb_pokal"
   },
   {
    "id": 531,
    "ar": "كأس السوبر الأوروبي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/UEFA_Super_Cup_logo.svg/500px-UEFA_Super_Cup_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/UEFA_Super_Cup_logo.svg/500px-UEFA_Super_Cup_logo.svg.png",
+   "espn": "uefa.super_cup"
   },
   {
    "id": 547,
    "ar": "كأس السوبر الإيطالي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/87/Supercoppa_Italiana_logo.svg/500px-Supercoppa_Italiana_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/87/Supercoppa_Italiana_logo.svg/500px-Supercoppa_Italiana_logo.svg.png",
+   "espn": "ita.super_cup"
   },
   {
    "id": 233,
    "ar": "الدوري المصري",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/ORA_League.png/500px-ORA_League.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/ORA_League.png/500px-ORA_League.png",
+   "ys": "المصري|مصر"
   },
   {
    "id": 305,
    "ar": "دوري نجوم قطر",
-   "logo": "https://upload.wikimedia.org/wikipedia/ar/thumb/b/b1/Doha_Bank_Stars_League_%282026%29.svg/500px-Doha_Bank_Stars_League_%282026%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/ar/thumb/b/b1/Doha_Bank_Stars_League_%282026%29.svg/500px-Doha_Bank_Stars_League_%282026%29.svg.png",
+   "ys": "قطر"
   },
   {
    "id": 301,
    "ar": "دوري أدنوك الإماراتي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/07/UAE_Pro_League_logo.svg/500px-UAE_Pro_League_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/07/UAE_Pro_League_logo.svg/500px-UAE_Pro_League_logo.svg.png",
+   "ys": "الإمارات|الاماراتي|الإماراتي|أدنوك|ادنوك"
   },
   {
    "id": 94,
    "ar": "الدوري البرتغالي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/5/5a/S%C3%ADmbolo_da_Liga_Portuguesa_de_Futebol_Profissional.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/5/5a/S%C3%ADmbolo_da_Liga_Portuguesa_de_Futebol_Profissional.png",
+   "espn": "por.1"
   },
   {
    "id": 88,
    "ar": "الدوري الهولندي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Eredivisie_nieuw_logo_2017-.svg/500px-Eredivisie_nieuw_logo_2017-.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Eredivisie_nieuw_logo_2017-.svg/500px-Eredivisie_nieuw_logo_2017-.svg.png",
+   "espn": "ned.1"
   },
   {
    "id": 203,
    "ar": "الدوري التركي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/S%C3%BCper_Lig_logo.svg/500px-S%C3%BCper_Lig_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/S%C3%BCper_Lig_logo.svg/500px-S%C3%BCper_Lig_logo.svg.png",
+   "espn": "tur.1"
   },
   {
    "id": 40,
    "ar": "دوري التشامبيونشيب",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cb/English_Football_League_Logo.svg/500px-English_Football_League_Logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cb/English_Football_League_Logo.svg/500px-English_Football_League_Logo.svg.png",
+   "espn": "eng.2"
   },
   {
    "id": 179,
    "ar": "الدوري الاسكتلندي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/Scottish_Professional_Football_League_logo_svg.svg/500px-Scottish_Professional_Football_League_logo_svg.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/Scottish_Professional_Football_League_logo_svg.svg/500px-Scottish_Professional_Football_League_logo_svg.svg.png",
+   "espn": "sco.1"
   },
   {
    "id": 144,
    "ar": "الدوري البلجيكي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Belgian_Pro_League_logo_%282020%2C_boxed%29.svg/500px-Belgian_Pro_League_logo_%282020%2C_boxed%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Belgian_Pro_League_logo_%282020%2C_boxed%29.svg/500px-Belgian_Pro_League_logo_%282020%2C_boxed%29.svg.png",
+   "espn": "bel.1"
   },
   {
    "id": 12,
    "ar": "دوري أبطال أفريقيا",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Logo_CAF.svg/500px-Logo_CAF.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Logo_CAF.svg/500px-Logo_CAF.svg.png",
+   "espn": "caf.champions"
   },
   {
    "id": 13,
    "ar": "كأس ليبرتادوريس",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a1/Copa_Libertadores_logo.svg/500px-Copa_Libertadores_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a1/Copa_Libertadores_logo.svg/500px-Copa_Libertadores_logo.svg.png",
+   "espn": "conmebol.libertadores"
   },
   {
    "id": 71,
    "ar": "الدوري البرازيلي",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282026%29.svg/500px-Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282026%29.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282026%29.svg/500px-Campeonato_Brasileiro_S%C3%A9rie_A_logo_%282026%29.svg.png",
+   "espn": "bra.1"
   },
   {
    "id": 128,
    "ar": "الدوري الأرجنتيني",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/64/Liga_Profesional_de_F%C3%BAtbol_%28Argentina%29_logo.svg/500px-Liga_Profesional_de_F%C3%BAtbol_%28Argentina%29_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/64/Liga_Profesional_de_F%C3%BAtbol_%28Argentina%29_logo.svg/500px-Liga_Profesional_de_F%C3%BAtbol_%28Argentina%29_logo.svg.png",
+   "espn": "arg.1"
   },
   {
    "id": 253,
    "ar": "الدوري الأمريكي",
-   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/Major_League_Soccer_logo.svg/500px-Major_League_Soccer_logo.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/Major_League_Soccer_logo.svg/500px-Major_League_Soccer_logo.svg.png",
+   "espn": "usa.1"
   },
   {
    "id": 10,
    "ar": "مباريات ودية دولية",
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/FIFA_logo_without_slogan.svg/500px-FIFA_logo_without_slogan.svg.png"
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/FIFA_logo_without_slogan.svg/500px-FIFA_logo_without_slogan.svg.png",
+   "espn": "fifa.friendly"
   }
  ]
 }

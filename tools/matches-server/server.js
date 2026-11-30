@@ -1,5 +1,7 @@
-// Jaguar X match server: the only thing that talks to API-Football. The app reads from here.
+// Jaguar X match server: the app reads its matches from here.
 //
+// - Since 30 Nov 2026 the day lists and live scores come from free sources (free.js: ESPN + yallashoot); API-Football
+//   is on its free plan and asked only when those have nothing for today (SOURCE=api in .env = the old way, all from it).
 // - The API-Football key lives in .env on this server only (never in the app or a repo).
 // - Requests to API-Football are planned so the daily limit is never passed (free plan = 100 a day).
 // - Everything is kept on disk (data/), so a restart costs no requests.
@@ -38,6 +40,7 @@ const PORT = +(process.env.PORT || 8080);
 const DAILY_LIMIT = +(process.env.DAILY_LIMIT || 100);          // the plan's requests per day
 const LIVE_EVERY_MIN = +(process.env.LIVE_EVERY_MIN || 6);       // minutes between live updates (Pro: 1)
 const API = process.env.API_BASE || 'https://v3.football.api-sports.io';
+const FREE = process.env.SOURCE !== 'api';                       // free sources first (30 Nov 2026)
 const TZ = 'Asia/Baghdad';
 const DATA = path.join(DIR, 'data');
 fs.mkdirSync(DATA, { recursive: true });
@@ -374,7 +377,30 @@ let lastLive = 0;
 const flags = readJson('flags.json', { lineup60: {}, lineup20: {}, stats: {}, standingsDay: {} });
 function saveFlags() { writeJson('flags.json', flags); }
 
+// ---------- the free plan (free.js) ----------
+const free = require('./free').create({ log, leagues: () => leagues, teamAr: t => teamAr(t), leagueAr: id => leagueAr[id] || '',
+  leagueLogo: id => leagueLogo[id] || '', baghdadDate, readJson, writeJson });
+const sortDay = l => l.sort((a, b) => ((order[a.league] ?? 99) - (order[b.league] ?? 99)) || (a.start - b.start));
+let apiBackupAt = 0;
+async function freeTick() {
+  await free.tick();
+  const dm = baghdadDate(-1), d0 = baghdadDate(0), d1 = baghdadDate(1);
+  for (const d of [dm, d0, d1]) {
+    const l = free.day(d);
+    if (free.has(d) || l.length) days[d] = { at: Date.now(), matches: sortDay(l.map(m => { const { q, ...x } = m; return x; })) };
+  }
+  for (const k of Object.keys(days)) if (k < baghdadDate(-7)) delete days[k];
+  // Need only: nothing at all for today from the free sources (both down) → API-Football's list once, at most every 3 hours.
+  if (!free.has(d0) && !(days[d0]?.matches || []).length && Date.now() - apiBackupAt > 3 * 3600000) {
+    apiBackupAt = Date.now();
+    log('free: nothing for today, asking API-Football');
+    await fetchDay(d0);
+  }
+  save();
+}
+
 async function tick() {
+  if (FREE) return freeTick();
   rollDay();
   const d0 = baghdadDate(0), d1 = baghdadDate(1);
   const h = baghdadHour();
@@ -568,7 +594,7 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === '/missing') return send(res, 200, missing);
       rollDay();
       return send(res, 200, { day: budget.day, used: budget.used, left: left(), limit: DAILY_LIMIT, liveEveryMin: LIVE_EVERY_MIN,
-        days: Object.fromEntries(Object.entries(days).map(([k, v]) => [k, v.matches.length])), leagues: seen, tv: tvr.status(), fill: fill.status(), speed: speed ? speed.status() : null, requests: budget.log });
+        days: Object.fromEntries(Object.entries(days).map(([k, v]) => [k, v.matches.length])), leagues: seen, tv: tvr.status(), fill: fill.status(), source: FREE ? 'free' : 'api', free: free.status(), speed: speed ? speed.status() : null, requests: budget.log });
     }
     // The support page (devices of a subscriber: reset the main one, remove a device). The page holds no key: Maytham types it.
     if (url.pathname === '/support') {
@@ -617,7 +643,10 @@ const server = http.createServer(async (req, res) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return send(res, 400, { error: 'd' });
       let day = days[d];
       // Another day than today / tomorrow: fetched once when someone asks, then kept.
-      if (!day && nearDate(d) && canSpend('day') && mayAsk('day')) { await fetchDay(d); day = days[d]; }
+      if (!day && nearDate(d) && mayAsk('day')) {
+        if (FREE) { const l = await free.other(d); if (free.has(d)) day = days[d] = { at: Date.now(), matches: sortDay(l.map(m => { const { q, ...x } = m; return x; })) }; }
+        else if (canSpend('day')) { await fetchDay(d); day = days[d]; }
+      }
       if (!day) return send(res, 503, { error: 'not ready', limit: left() <= 10 });
       return send(res, 200, { date: d, at: day.at, leagues: leagues.map(l => ({ id: l.id, name: l.ar })), matches: allOf(d).map(withTv) });
     }
@@ -643,8 +672,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/v1/match') {
       const id = +url.searchParams.get('id');
       if (!id) return send(res, 400, { error: 'id' });
-      // ESPN / hand-added matches (fill.js) have nothing more than the day list, and API-Football doesn't know them.
-      if (id >= 8e9) { const f = Object.keys(days).flatMap(allOf).find(m => m.id === id); return f ? send(res, 200, { match: locMatch(f) }) : send(res, 404, { error: 'none' }); }
+      // ESPN / yallashoot / hand-added matches (free.js, fill.js) have nothing more than the day list; API-Football doesn't know them.
+      if (id >= 7e9) { const f = Object.keys(days).flatMap(allOf).find(m => m.id === id); return f ? send(res, 200, { match: locMatch(f) }) : send(res, 404, { error: 'none' }); }
       let d = details[id];
       const known = Object.values(days).flatMap(x => x.matches).find(m => m.id === id);
       // Nothing kept yet (e.g. a match days away): one request, kept 6 hours.
