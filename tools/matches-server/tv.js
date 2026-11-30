@@ -37,6 +37,10 @@ function channelEn(a) {
   if (/ثمانية|thmanyah/i.test(s)) return 'Thmanyah' + tail;
   // «MBC شاهد | رياضة» (12 Nov): a bare «رياضة» would match every sports channel.
   if (/mbc|شاهد/i.test(s)) return 'Shahid Sport|MBC Sport|MBC Action';
+  // «StarzPlay» with no number (Lecce × Atalanta, 30 Nov 2026): a bare "StarzPlay" opened «Starz play movies».
+  if (/starz|ستارز/i.test(s)) return 'STARZPLAY SPORTS' + tail + '|Starzplay Sport' + tail;
+  // Apps / platforms («تطبيق STC TV», «منصة شاشا») are not channels a provider carries.
+  if (/تطبيق|منصة|stc ?tv|شاشا|يانغو|yango/i.test(s)) return '';
   return s.replace(/\|/g, ' ');
 }
 
@@ -119,7 +123,7 @@ function create({ log, readJson, writeJson, today }) {
     const r = find(m);
     const ch = r && kept.pages[r.ys]?.ch;
     if (!ch || !ch.length) return '';
-    return [...new Set(ch.map(channelEn).join('|').split('|'))].join('|');
+    return [...new Set(ch.map(channelEn).join('|').split('|'))].filter(Boolean).join('|');
   }
   function arOf(m) {
     const r = find(m);
