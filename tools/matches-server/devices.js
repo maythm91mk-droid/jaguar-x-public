@@ -161,7 +161,18 @@ module.exports = function make({ statusKey, readJson, writeJson, log }) {
         save();
         return { ...state(b.sub, s, b.did), first: !b.existing };
       }
+      // The main device itself logging in again with the username and password (it lost its token, e.g. another account
+      // was used on it and then this one again, 4 Dec 2026): it stays the main one. Before, its entry was dropped while
+      // «main» still named it, so the subscription had a main device that wasn't there and every device got the barcode.
+      if (s.main === b.did) {
+        const old = s.devices[b.did];
+        delete s.devices[b.did];
+        add(s, b.did, b, old ? { name: old.name } : undefined); save();
+        return state(b.sub, s, b.did);
+      }
       if (s.devices[b.did]) delete s.devices[b.did];   // same device, lost its token: it joins again like a new one
+      // A main device that is no longer among the devices (left from before this fix): nobody is main, they choose again.
+      if (s.main && !s.devices[s.main]) { s.main = null; save(); }
       const full = count(s) >= MAX;
       // Nobody chose a main device yet, or a device that was logged in before the feature came (for two weeks).
       // A device the main one removed (or whose temporary day ended) never comes back by itself: only by barcode.
