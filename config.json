@@ -1,5 +1,5 @@
 {
-  "serial": 61,
+  "serial": 62,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -503,6 +503,13 @@
       "g": "قرآن",
       "u": "list:https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/radio/amer-kadhimi.json",
       "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_kadhimi.png?v=1",
+      "f": "العراق · تلاوات متواصلة"
+    },
+    {
+      "n": "عمر الهاشمي",
+      "g": "قرآن",
+      "u": "list:https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/radio/omar-hashimi.json",
+      "l": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/branding/radio/logos/q_hashimi.png?v=2",
       "f": "العراق · تلاوات متواصلة"
     },
     {
