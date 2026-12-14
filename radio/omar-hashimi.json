@@ -1,6 +1,10 @@
 {
  "items": [
   {
+   "t": "من سورة البقرة",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-29.mp3"
+  },
+  {
    "t": "سورة آل عمران",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-01.mp3"
   },
@@ -11,6 +15,10 @@
   {
    "t": "من سورة النساء",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-03.mp3"
+  },
+  {
+   "t": "من سورة المائدة",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-30.mp3"
   },
   {
    "t": "سورة الأنعام (الآيات 1 إلى 44)",
@@ -27,6 +35,10 @@
   {
    "t": "من سورة الأعراف",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-07.mp3"
+  },
+  {
+   "t": "تلاوة من سورة الأعراف",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-33.mp3"
   },
   {
    "t": "من سورة الأنفال",
@@ -61,12 +73,32 @@
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-15.mp3"
   },
   {
+   "t": "من سورتي إبراهيم والحجر",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-34.mp3"
+  },
+  {
    "t": "سورة الإسراء",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-16.mp3"
   },
   {
+   "t": "من سورة الإسراء",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-35.mp3"
+  },
+  {
+   "t": "سورة الكهف (تلاوة خاشعة)",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-36.mp3"
+  },
+  {
+   "t": "سورة الكهف (تلاوة مباركة)",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-37.mp3"
+  },
+  {
    "t": "سورة مريم",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-17.mp3"
+  },
+  {
+   "t": "من سورة طه",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-38.mp3"
   },
   {
    "t": "سورتا الأنبياء والحج",
@@ -85,12 +117,24 @@
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-21.mp3"
   },
   {
+   "t": "من سورة النمل",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-39.mp3"
+  },
+  {
    "t": "سورة سبأ",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-22.mp3"
   },
   {
+   "t": "من سورة سبأ",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-40.mp3"
+  },
+  {
    "t": "سورة فاطر",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-23.mp3"
+  },
+  {
+   "t": "من سورة يس",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-41.mp3"
   },
   {
    "t": "سورة ص",
@@ -101,12 +145,24 @@
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-25.mp3"
   },
   {
+   "t": "من سورتي الزمر وغافر",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-43.mp3"
+  },
+  {
    "t": "من سورة فصلت",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-26.mp3"
   },
   {
+   "t": "من سورتي الرحمن والواقعة",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-44.mp3"
+  },
+  {
    "t": "سورتا الواقعة والحديد",
    "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-27.mp3"
+  },
+  {
+   "t": "سورة الحديد",
+   "u": "https://github.com/maythm91mk-droid/jaguar-x-public/releases/download/radio-omar-hashimi/omar-hashimi-45.mp3"
   },
   {
    "t": "من سورتي الحديد والمجادلة",
