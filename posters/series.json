@@ -1,5 +1,5 @@
 {
- "v": 7,
+ "v": 8,
  "series": {
   "الإمام الغزالي مترجم": "https://image.tmdb.org/t/p/w500/cSmjwtqphOL3GVgwkBz3gKrZHxi.jpg",
   "أخي مترجم": "https://image.tmdb.org/t/p/w500/mGnrjWWi6ZeXlt0U3Ky8gzpOhO3.jpg",
@@ -172,7 +172,14 @@
   "المجهولون": "https://image.tmdb.org/t/p/w500/zddNc8uamHkoGMO5YPcQjCpXCJV.jpg",
   "الغدار": "https://image.tmdb.org/t/p/w500/1zKb0rQLqcfLkI2FWLSCy2reylO.jpg",
   "اسمي رئيس كافيه": "https://image.tmdb.org/t/p/w500/3PSbIVgEKQflqEnhYytLIUSn5px.jpg",
-  "ابن القناص": "https://image.tmdb.org/t/p/w500/emDsA6WNIoIfhQ6F4X4vToeTfMy.jpg"
+  "ابن القناص": "https://image.tmdb.org/t/p/w500/emDsA6WNIoIfhQ6F4X4vToeTfMy.jpg",
+  "مسار قلبي البحر الأسود مترجم": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/kalbimin-rotasi.jpg",
+  "عزيزتي اسطنبول": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/istanbul-my-love.jpg",
+  "الورود مترجم": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/ask-yarasi.jpg",
+  "الورود": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/ask-yarasi.jpg",
+  "شاهد القدر": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/kader.jpg",
+  "تصفية حساب": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/tasfiya.jpg",
+  "مشوار امير": "https://image.tmdb.org/t/p/w500/qNMtIbASepQAN9HJNDOoMznleUJ.jpg"
  },
  "replace": {
   "لعبة الصمت": "https://image.tmdb.org/t/p/w500/fn2EX9PpOoxiBfB5wypKs7vk1JH.jpg"
