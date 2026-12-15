@@ -1,0 +1,10 @@
+name = "jaguar-requests"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# KV store REQ (id filled at deploy). Secrets: TG_TOKEN (bot), ADMIN_KEY (owner page).
+
+[[kv_namespaces]]
+binding = "REQ"
+id = "cf71e6fe01574421aebc552b07f8dce7"
