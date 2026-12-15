@@ -1,5 +1,5 @@
 {
-  "serial": 70,
+  "serial": 71,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -114,7 +114,7 @@
     "versionName": "تجربة 347",
     "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/d62a8f70d72027e682fc167cb14c33c74e0c253e/JaguarX-beta.apk"
   },
-  "posters": {"url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series.json", "v": 5},
+  "posters": {"url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series.json", "v": 6},
   "subsUrl": "https://jaguar-subs.maythm91-mk.workers.dev",
   "radio": [
     {
