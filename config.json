@@ -1,5 +1,5 @@
 {
-  "serial": 84,
+  "serial": 85,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -116,7 +116,7 @@
   },
   "posters": {
     "url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series.json",
-    "v": 19
+    "v": 20
   },
   "subsUrl": "https://jaguar-subs.maythm91-mk.workers.dev",
   "radio": [

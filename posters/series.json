@@ -1,5 +1,5 @@
 {
- "v": 19,
+ "v": 20,
  "series": {
   "الإمام الغزالي مترجم": "https://image.tmdb.org/t/p/w500/cSmjwtqphOL3GVgwkBz3gKrZHxi.jpg",
   "أخي مترجم": "https://image.tmdb.org/t/p/w500/mGnrjWWi6ZeXlt0U3Ky8gzpOhO3.jpg",
@@ -190,6 +190,9 @@
   "de perfil falso - 2025": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/t-fake-profile.jpg",
   "es perfil falso - 2025": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/t-fake-profile.jpg",
   "tr perfil falso - 2025": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/t-fake-profile.jpg",
-  "fr perfil falso - 2025": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/t-fake-profile.jpg"
+  "fr perfil falso - 2025": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/t-fake-profile.jpg",
+  "تذكر الحب": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/m-aski-hatirla.jpg",
+  "انت اطرق بابي": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/m-sen-cal-kapimi.jpg",
+  "العشق مجددا": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/img/m-ask-yeniden.jpg"
  }
 }
