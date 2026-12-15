@@ -42,7 +42,6 @@
   "الحسد مترجم": "https://image.tmdb.org/t/p/w500/herjCgzFTKF3tCN8bW9cNfrvKjW.jpg",
   "أزهار الثلج مترجم سوفت": "https://image.tmdb.org/t/p/w500/Aqxh8TGZ2oVtStm3PPTzykPBghV.jpg",
   "إذا خسر الملك مترجم": "https://image.tmdb.org/t/p/w500/40WdPCms2XOqYJ1kWQ1T13ducK1.jpg",
-  "امراة (2004)": "https://image.tmdb.org/t/p/w500/z4eY2vftw6yKjfSTd5Z9ky89x36.jpg",
   "mother- امي": "https://image.tmdb.org/t/p/w500/p5SrEMWe1UiETqy5QkwRrBFcyna.jpg",
   "يونس أمرة": "https://image.tmdb.org/t/p/w500/l2kTvitWN7tnpZGf4vb5MxK4TGf.jpg",
   "نجمة المراعي": "https://image.tmdb.org/t/p/w500/rRnZnWtq3QrxoCL7xeO3UxJix6E.jpg",
@@ -60,7 +59,6 @@
   "عندما تختبى امنا": "https://image.tmdb.org/t/p/w500/c3pUGgHQudc5KxMxfvJxGYC6zoK.jpg",
   "علي مشارف الليل": "https://image.tmdb.org/t/p/w500/zLYsTdiWjvXeYt2n7AC5EO0BjFZ.jpg",
   "عزيز محمود هدايي": "https://image.tmdb.org/t/p/w500/jHe1Z3kZ0bWNeCbapGenMyN9Jco.jpg",
-  "عديم الوفاء - الخائن (2020)": "https://image.tmdb.org/t/p/w500/i4dD4K0udXVosxOa7wBXpkCKgP1.jpg",
   "عاصفة السنونو": "https://image.tmdb.org/t/p/w500/PtJR0c12X862pq8JdXuf9egZpN.jpg",
   "عائلة زوجي": "https://image.tmdb.org/t/p/w500/gFOe3YO32qvnOHqS4DP2Ss3Q0CX.jpg",
   "صلاح الدين الايوبي فاتح القدس": "https://image.tmdb.org/t/p/w500/5bljg22nvfS0eP320L5GFYJz3Zb.jpg",
@@ -100,7 +98,6 @@
   "المدينة المفقودة": "https://image.tmdb.org/t/p/w500/xC5kKHf1F3cWVfVr52kScDLJNj.jpg",
   "المحقق التركي": "https://image.tmdb.org/t/p/w500/y2S0kgqHhbTLgf0mUerB7Tmej3f.jpg",
   "الكاذبون وشموعهم": "https://image.tmdb.org/t/p/w500/wWNwLzlJDK1Gz49HPtz3tCs8ff7.jpg",
-  "الكاذبان (2017)": "https://image.tmdb.org/t/p/w500/bcqWlk1Uu2Jxy3Nv4snmkEtdGNY.jpg",
   "القرنفل الابيض": "https://image.tmdb.org/t/p/w500/8AAIFhlvgmPyOdQQgr4SWZQrmtC.jpg",
   "tr the doll - 2026": "https://image.tmdb.org/t/p/w500/zJSceCJMF7C6AtdRycZjNjavCT.jpg",
   "tr totenfrau - 2025": "https://image.tmdb.org/t/p/w500/crikd977NaXsTlqh6MohE4AnuWo.jpg",
@@ -134,6 +131,11 @@
   "اخي - العائلة": "https://image.tmdb.org/t/p/w500/mGnrjWWi6ZeXlt0U3Ky8gzpOhO3.jpg",
   "اخفيتك من قلبي": "https://image.tmdb.org/t/p/w500/6rS6HSd2nn0sqDPMefEhrw7W4KE.jpg",
   "اثنان بالمثة": "https://image.tmdb.org/t/p/w500/sQIujEmJh0HZY2xg1Yl2fPyWM2e.jpg",
-  "ابي وعائلته": "https://image.tmdb.org/t/p/w500/6l6iX5VtrACneWQhdj3aMWBrL1j.jpg"
+  "ابي وعائلته": "https://image.tmdb.org/t/p/w500/6l6iX5VtrACneWQhdj3aMWBrL1j.jpg",
+  "لعبة الصمت - مدبلج": "https://image.tmdb.org/t/p/w500/3HmQiAgcIUcOoFgQBUO8vm4RtJZ.jpg"
+ },
+ "replace": {
+  "عديم الوفاء - الخائن (2020)": "https://image.tmdb.org/t/p/w500/i4dD4K0udXVosxOa7wBXpkCKgP1.jpg",
+  "الكاذبان (2017)": "https://image.tmdb.org/t/p/w500/bcqWlk1Uu2Jxy3Nv4snmkEtdGNY.jpg"
  }
 }
