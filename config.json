@@ -1,5 +1,5 @@
 {
-  "serial": 90,
+  "serial": 91,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -59,6 +59,10 @@
     {
       "name": "سيرفر 7",
       "url": "enc:Aaym7xb3hJZUxduXVNhRe16rpYkDEVA3cNfLPC4AnLWwZ5w9EKVRUauG3c2JwWOZgEDRJg=="
+    },
+    {
+      "name": "سيرفر 8",
+      "url": "enc:Gn8BXV8dAXmwj8QM+IiOYtUXXjk2haNAp6eG2k8TuyDL2rAoMzgmrvk1aljZUwproARpUwMueUEwYg=="
     }
   ],
   "serversBeta": [
@@ -95,6 +99,10 @@
     {
       "name": "سيرفر 7",
       "url": "enc:Aaym7xb3hJZUxduXVNhRe16rpYkDEVA3cNfLPC4AnLWwZ5w9EKVRUauG3c2JwWOZgEDRJg=="
+    },
+    {
+      "name": "سيرفر 8",
+      "url": "enc:VO+UwrQ8HQAjX+wwhh6W2RM87kaKQf7Am+Z3ez6USjv69WLevw+rvLHrkyo2HJc1w4M+cLGcNpqxig=="
     }
   ],
   "support": "07851700800",
