@@ -1,5 +1,5 @@
 {
-  "serial": 91,
+  "serial": 92,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -108,8 +108,8 @@
   "support": "07851700800",
   "message": "",
   "latest": {
-    "versionCode": 55,
-    "versionName": "1.9.17.1",
+    "versionCode": 56,
+    "versionName": "1.9.17.2",
     "notes": "",
     "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/download/JaguarX.apk",
     "minVersionCode": 0
