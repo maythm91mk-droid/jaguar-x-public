@@ -156,10 +156,11 @@ module.exports = function make({ statusKey, readJson, writeJson, log }) {
         if (often('new', ip, 10, 3600000)) return { error: 'slow' };
         s = subs[b.sub] = { at: now(), main: null, label: clean(b.label, 80), devices: {} };
         add(s, b.did, b);
-        // A new subscriber's first device is the main one. Someone who was already using the app chooses it himself.
-        if (!b.existing) s.main = b.did;
+        // A new subscriber's first device is the main one. Someone who was already using the app chooses it himself,
+        // and so does everyone on an app that asks the question at the first login (ask).
+        if (!b.existing && !b.ask) s.main = b.did;
         save();
-        return { ...state(b.sub, s, b.did), first: !b.existing };
+        return { ...state(b.sub, s, b.did), first: !!s.main };
       }
       // The main device itself logging in again with the username and password (it lost its token, e.g. another account
       // was used on it and then this one again, 4 Dec 2026): it stays the main one. Before, its entry was dropped while
