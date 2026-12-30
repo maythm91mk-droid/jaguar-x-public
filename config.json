@@ -1,5 +1,5 @@
 {
-  "serial": 98,
+  "serial": 99,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -122,6 +122,12 @@
   "posters": {
     "url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series.json",
     "v": 20
+  },
+  "pro": {
+    "versionCode": 200,
+    "versionName": "2.0.0",
+    "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/download/JaguarX-Pro.apk",
+    "minVersionCode": 0
   },
   "subsUrl": "https://jaguar-subs.maythm91-mk.workers.dev",
   "radio": [
