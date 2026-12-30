@@ -1,5 +1,5 @@
 {
-  "serial": 100,
+  "serial": 101,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -125,7 +125,7 @@
     "v": 20
   },
   "pro": {
-    "versionCode": 200,
+    "versionCode": 201,
     "versionName": "2.0.0",
     "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/download/JaguarX-Pro.apk",
     "minVersionCode": 0
