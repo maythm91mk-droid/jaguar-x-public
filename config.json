@@ -1,5 +1,5 @@
 {
-  "serial": 101,
+  "serial": 102,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -120,6 +120,7 @@
   "downloaderCodePro": "8562624",
   "beta": {"versionCode": 100591, "versionName": "تجربة 591", "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/cd83d3a37c1ecbba5eebd94efbb76fd5c8e15964/JaguarX-beta.apk"},
   "postersBeta": {"url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series-beta.json", "v": 22},
+  "postersPro": {"url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series-beta.json", "v": 22},
   "posters": {
     "url": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/posters/series.json",
     "v": 20
