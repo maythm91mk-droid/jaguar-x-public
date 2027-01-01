@@ -1,5 +1,5 @@
 {
-  "serial": 105,
+  "serial": 106,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -128,7 +128,7 @@
     "v": 20
   },
   "pro": {
-    "versionCode": 202,
+    "versionCode": 204,
     "versionName": "2.0.0",
     "apk": "https://jaguarxiq.com/download/JaguarX-Pro.apk?n=0",
     "minVersionCode": 0
