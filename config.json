@@ -1,5 +1,5 @@
 {
-  "serial": 103,
+  "serial": 104,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -111,7 +111,7 @@
     "versionCode": 56,
     "versionName": "1.9.17.2",
     "notes": "",
-    "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/download/JaguarX.apk",
+    "apk": "https://jaguarxiq.com/download/JaguarX.apk?n=0",
     "minVersionCode": 0
   },
   "telegram": "https://t.me/jaguarx_iq",
@@ -128,7 +128,7 @@
   "pro": {
     "versionCode": 202,
     "versionName": "2.0.0",
-    "apk": "https://raw.githubusercontent.com/maythm91mk-droid/jaguar-x-public/main/download/JaguarX-Pro.apk",
+    "apk": "https://jaguarxiq.com/download/JaguarX-Pro.apk?n=0",
     "minVersionCode": 0
   },
   "subsUrl": "https://jaguar-subs.maythm91-mk.workers.dev",
