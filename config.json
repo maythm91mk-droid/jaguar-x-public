@@ -1,5 +1,5 @@
 {
-  "serial": 104,
+  "serial": 105,
   "speedtestBeta": {
     "on": true,
     "servers": [
@@ -106,7 +106,9 @@
     }
   ],
   "support": "07851700800",
-  "message": "",
+  "message": "انطلق Jaguar X Pro! كود Downloader: 8562624 أو من موقعنا jaguarxiq.com، وبنفس حسابك",
+  "messagePro": "",
+  "messageBeta": "",
   "latest": {
     "versionCode": 56,
     "versionName": "1.9.17.2",
